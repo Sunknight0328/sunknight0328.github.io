@@ -23,6 +23,15 @@ function showExample(id, cn) {
  };
  target.innerHTML=`<div class="demo"><h3>${labels[id]}</h3><div class="switches"></div><div class="output" aria-live="polite"></div></div>`;
  const controls=target.querySelector('.switches'),out=target.querySelector('.output');
+ if(id==='arm'){
+   const replay=document.createElement('details');
+   replay.className='replay';
+   replay.innerHTML=`<summary>${t('Watch the MuJoCo replay · ⅛ speed','查看 MuJoCo 仿真回放 · 1/8 倍速')}</summary><div></div>`;
+   replay.addEventListener('toggle',()=>{
+     replay.querySelector('div').innerHTML=replay.open?`<img src="art/replay.gif" width="856" height="448" alt="${t('Simulated tip error falls from 557.3 to 23.9 millimetres in eight decisions.','经过八次决策，机械臂末端误差由 557.3 降至 23.9 毫米。')}">`:'';
+   });
+   target.prepend(replay);
+ }
  if(id==='food'){
   const items=[[t('Milk','牛奶'),140],[t('Apples','苹果'),90],[t('Carrots','胡萝卜'),130]];
   const counts=[1,1,1],money=n=>'£'+(n/100).toFixed(2);
