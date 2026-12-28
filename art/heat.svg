@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" role="img" aria-labelledby="title desc">
+  <title id="title">Heating system diagnostics</title>
+  <desc id="desc">A cutaway-style isometric building with a rooftop air handler, folded metal ducts, a temperature gauge and a trace showing a brief anomaly.</desc>
+  <defs>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="7.5" cy="7.5" r=".8" fill="#173e59" opacity=".15"/>
+    </pattern>
+    <pattern id="hatch" width="4.25" height="4.25" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0V5" stroke="#193b52" stroke-width="1.15"/>
+    </pattern>
+    <pattern id="micro" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)">
+      <path d="M0 0V4" stroke="#193b52" stroke-width=".9"/>
+    </pattern>
+    <pattern id="print" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M1 1h.1M3 3h.1" stroke="#1b4058" stroke-linecap="round" stroke-width=".95"/>
+    </pattern>
+    <g id="cross" stroke="currentColor" stroke-width="1.15">
+      <path d="M-7 0H7M0-7V7"/>
+    </g>
+    <g id="pane" stroke="#18394e" stroke-linejoin="round">
+      <path d="M0 0H31V29H0Z" fill="#355c76" stroke-width="1.25"/>
+      <path d="M3 4H31V29H3Z" fill="#8cbad0" stroke-width=".8"/>
+      <path d="M3 4H24L9 29H3ZM27 4H30L15 29H12Z" fill="#cee4ec" stroke="none"/>
+      <path d="M0 9H31M15 0V29M0 29H32" fill="none" stroke-width="1.2"/>
+      <path d="M-1 31H32" stroke="#5d889c" stroke-width="1"/>
+    </g>
+    <g id="shade-pane" stroke="#173a50" stroke-linejoin="round">
+      <path d="M0 0H33V29H0Z" fill="#183e58" stroke-width="1.25"/>
+      <path d="M0 4H30V29H0Z" fill="#467994" stroke-width=".85"/>
+      <path d="M0 4H14L29 29H20L5 4M17 4H21L30 19V25Z" fill="#709fb4" stroke="none"/>
+      <path d="M0 9H33M16.5 0V29M0 29H33" stroke-width="1.25" fill="none"/>
+      <path d="M-1 31H34" stroke="#d3e6ea" stroke-width=".8"/>
+    </g>
+    <g id="blade">
+      <path d="M-1-5C-20-10-22-30-9-31C3-32 5-16 2-6Z" fill="#79a9bf" stroke="#183e54" stroke-width="1.1"/>
+      <path d="M-1-6Q-16-12-14-28" fill="none" stroke="#bad9e5" stroke-width="1"/>
+    </g>
+    <path id="instrument" d="M445 193V108A12 12 0 0 1 469 108V193A24 24 0 1 1 445 193Z"/>
+  </defs>
+  <path fill="#dce8ee" d="M0 0H600V360H0Z"/>
+  <path fill="url(#dots)" d="M0 0H600V360H0Z"/>
+  <g fill="none" stroke="#42677c" stroke-width=".8" opacity=".6">
+    <path d="M84 221L316 324M226 328L506 204M92 266L184 225M381 292L507 236" stroke-dasharray="3 5"/>
+    <path d="M103 129V231M97 129H109M97 231H109M99 146H107M99 163H107M99 180H107M99 197H107M99 214H107"/>
+    <path d="M108 129H124M108 231H124" stroke-dasharray="2 3"/>
+  </g>
+  <g color="#426b82">
+    <use href="#cross" x="111" y="79"/>
+    <use href="#cross" x="153" y="282"/>
+    <use href="#cross" x="421" y="277"/>
+    <use href="#cross" x="504" y="166"/>
+  </g>
+  <!-- Printed ground plane and projection of the building. -->
+  <path d="M126 241L275 308L354 305L500 239L425 212L334 223Z" fill="#b5cdd9"/>
+  <path d="M124 241L275 309L338 306L476 245L426 231Z" fill="url(#hatch)" opacity=".6"/>
+  <g stroke="#193b52" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M120 230L275 299L447 223V234L275 311L120 242Z" fill="#7199ae"/>
+    <path d="M120 230L275 299V311L120 242Z" fill="#b5d1db"/>
+    <path d="M120 230L292 154L447 223L275 300Z" fill="#fdfbf1"/>
+    <path d="M127 128L275 194V299L127 233Z" fill="#f9faf0"/>
+    <path d="M275 194L440 121V226L275 299Z" fill="#8bb0c3"/>
+    <path d="M275 194L440 121V226L275 299Z" fill="url(#print)" stroke="none" opacity=".4"/>
+    <!-- Facade details are drawn in the local wall planes. -->
+    <g transform="matrix(1 .44595 0 1 127 128)">
+      <path d="M0 0H148V13H0Z" fill="#a8c6d3" stroke-width="1.2"/>
+      <path d="M0 6H148V14H0Z" fill="url(#micro)" stroke="none" opacity=".65"/>
+      <path d="M0 56H148M0 59H148M0 99H148" stroke-width="1" fill="none"/>
+      <path d="M0 58H148V61H0Z" fill="#acc9d6" stroke="none"/>
+      <use href="#pane" x="8" y="20"/>
+      <use href="#pane" x="41" y="20"/>
+      <use href="#pane" x="76" y="20"/>
+      <use href="#pane" x="109" y="20"/>
+      <use href="#pane" x="8" y="65"/>
+      <use href="#pane" x="41" y="65"/>
+      <path d="M84 63H138V105H84Z" fill="#264e67" stroke-width="1.35"/>
+      <path d="M88 67H135V105H88Z" fill="#6494ae" stroke-width="1.15"/>
+      <path d="M89 68H113L90 104H89ZM118 68H124L101 104H95Z" fill="#aed1de" stroke="none"/>
+      <path d="M111 66V105M87 76H136M87 100H136" fill="none" stroke-width="1.45"/>
+      <path d="M107 86V92M115 86V92" fill="none" stroke="#e7f0ef" stroke-width="1.7"/>
+      <path d="M4 15V104M144 14V104M79 63V98" stroke="#62869a" stroke-width=".9" fill="none"/>
+    </g>
+    <g transform="matrix(1 -.44242 0 1 275 194)">
+      <path d="M0 0H165V13H0Z" fill="#537e95" stroke-width="1.2"/>
+      <path d="M0 3H165V13H0Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M0 56H165M0 59H165M0 99H165" stroke-width="1.15" fill="none"/>
+      <use href="#shade-pane" x="9" y="20"/>
+      <use href="#shade-pane" x="45" y="20"/>
+      <use href="#shade-pane" x="81" y="20"/>
+      <use href="#shade-pane" x="9" y="65"/>
+      <use href="#shade-pane" x="45" y="65"/>
+      <use href="#shade-pane" x="81" y="65"/>
+      <path d="M121 14V104M159 15V104" fill="none" stroke-width="1"/>
+      <path d="M131 8V39Q131 46 138 46H144Q151 46 151 53V101" fill="none" stroke-width="7"/>
+      <path d="M131 8V39Q131 46 138 46H144Q151 46 151 53V101" fill="none" stroke="#d3e3e7" stroke-width="3.9"/>
+      <path d="M127 23H135M147 69H155M147 88H155" stroke-width="2"/>
+      <path d="M128 64H141V84H128Z" fill="#426d85" stroke-width="1.05"/>
+      <path d="M130 68H139M130 71H139M130 74H139M130 77H139M130 80H139" stroke="#c8dce3" stroke-width=".95"/>
+    </g>
+    <path d="M204 223L263 249L250 255L191 229Z" fill="#fffdf2" stroke-width="1.45"/>
+    <path d="M191 229L250 255V260L191 234Z" fill="#6b98b1" stroke-width="1.3"/>
+    <path d="M250 255L263 249V254L250 260Z" fill="#3b6781" stroke-width="1.3"/>
+    <path d="M211 271L265 295L248 302L194 278Z" fill="#e6edf0" stroke-width="1.4"/>
+    <path d="M194 278L248 302V306L194 282Z" fill="#8cb2c3" stroke-width="1.3"/>
+    <path d="M248 302L265 295V299L248 306Z" fill="#5685a2" stroke-width="1.3"/>
+    <!-- Roof slab, raised rim, and standing seams. -->
+    <path d="M120 121L292 45L447 114V126L275 203L120 134Z" fill="#638da6"/>
+    <path d="M120 121L275 190V203L120 134Z" fill="#f6f7ed"/>
+    <path d="M120 121L292 45L447 114L275 190Z" fill="#fdfdf3"/>
+    <path d="M135 121L292 52L432 114L275 183Z" fill="#d0e2e9" stroke-width="1.35"/>
+    <path d="M135 121L292 52L432 114L425 117L292 59L143 124Z" fill="#7ba3b9" stroke-width="1.1"/>
+    <path d="M167 134L315 69M194 146L342 81M221 158L369 93M248 170L396 105M275 182L423 117" fill="none" stroke="#80a6b8" stroke-width=".9"/>
+    <path d="M155 117L242 156L330 162L412 126L344 95L257 91Z" fill="#87aabb" stroke="none"/>
+    <path d="M155 117L242 156L330 162L412 126L344 95L257 91Z" fill="url(#hatch)" stroke="none" opacity=".5"/>
+    <!-- Folded sheet-metal supply duct and collar. -->
+    <path d="M350 128L382 113L419 129L387 144Z" fill="#54849d" stroke-width="1.35"/>
+    <path d="M350 128L387 144V149L350 133Z" fill="#c2d9e1" stroke-width="1.35"/>
+    <path d="M387 144L419 129V134L387 149Z" fill="#4e758a" stroke-width="1.35"/>
+    <path d="M274 102L338 73L405 103V130L379 142L338 124L296 142L274 131Z" fill="#6693ad"/>
+    <path d="M296 115L338 97V124L296 142Z" fill="url(#hatch)" stroke-width="1.3"/>
+    <path d="M338 97L379 115V142L338 124Z" fill="#b7d3de" stroke-width="1.4"/>
+    <path d="M274 102L338 73L405 103L379 115L338 97L296 115Z" fill="#f7f9ef"/>
+    <path d="M338 73V97M310 86L335 98V125M372 89L347 101V128M393 98L368 110V137" fill="none" stroke-width="1.05"/>
+    <path d="M375 90L350 102V129M396 99L371 111V138M314 84L338 96" fill="none" stroke-width=".85" stroke="#6996aa"/>
+    <path d="M382 117L402 108V126L382 135Z" fill="url(#micro)" stroke-width=".8"/>
+    <!-- Air handler base and enclosure. -->
+    <path d="M154 112L231 78L325 119L247 155Z" fill="#4b768d" stroke-width="1.4"/>
+    <path d="M154 112L247 155V162L154 119Z" fill="#507d95" stroke-width="1.4"/>
+    <path d="M247 155L325 119V126L247 162Z" fill="#315775" stroke-width="1.4"/>
+    <path d="M161 64L247 102L317 71V118L247 150L161 112Z" fill="#7fa6bd"/>
+    <path d="M161 64L247 102V150L161 112Z" fill="#fdfbf1"/>
+    <g transform="matrix(1 .442 0 1 161 64)">
+      <path d="M7 10H78V42H7Z" fill="#244f68" stroke-width="1.4"/>
+      <path d="M9 14H76M9 18H76M9 22H76M9 26H76M9 30H76M9 34H76M9 38H76" fill="none" stroke="#90b9cc" stroke-width="1.55"/>
+      <path d="M27 10V42M57 10V42" fill="none" stroke-width="2"/>
+      <path d="M5 6H80" stroke-width=".9"/>
+    </g>
+    <g transform="matrix(1 -.45 0 1 247 102)">
+      <path d="M7 9H42V43H7Z" fill="#abc8d7" stroke-width="1.35"/>
+      <path d="M48 8H64V42H48Z" fill="url(#hatch)" stroke-width="1.05"/>
+      <path d="M14 17H33M14 21H33M14 25H26M35 33V38" fill="none" stroke-width="1.2"/>
+      <circle cx="15" cy="35" r="2.55" fill="#dd502c" stroke-width=".9"/>
+      <circle cx="23" cy="35" r="2.55" fill="#fefbed" stroke-width=".9"/>
+    </g>
+    <path d="M157 59L230 27L321 67V74L247 107L157 66Z" fill="#6f9db6" stroke-width="1.6"/>
+    <path d="M157 59L247 100V107L157 66Z" fill="#d8e7ec" stroke-width="1.45"/>
+    <path d="M157 59L230 27L321 67L247 100Z" fill="#fffdf3"/>
+    <path d="M172 59L229 34L306 67L247 93Z" fill="#d8e7ec" stroke-width=".95"/>
+    <!-- Fan blades are projected with the guard as one assembly. -->
+    <g transform="translate(239 63) scale(1 .455)">
+      <circle r="41" fill="#819fb0" stroke-width="2.6"/>
+      <circle r="37" fill="#244e67" stroke-width="2.6"/>
+      <use href="#blade"/>
+      <use href="#blade" transform="rotate(60)"/>
+      <use href="#blade" transform="rotate(120)"/>
+      <use href="#blade" transform="rotate(180)"/>
+      <use href="#blade" transform="rotate(240)"/>
+      <use href="#blade" transform="rotate(300)"/>
+      <g fill="none" stroke="#dbe9e7" stroke-width="1.25">
+        <circle r="33"/>
+        <circle r="26"/>
+        <circle r="19"/>
+        <circle r="12"/>
+        <path d="M0-37V37M-37 0H37M-26-26L26 26M26-26L-26 26"/>
+      </g>
+      <circle r="7" fill="#e8f1ef" stroke-width="1.8"/>
+      <circle r="3" fill="#254f69" stroke-width="1.2"/>
+    </g>
+  </g>
+  <!-- A short, irregular heating trace. -->
+  <g fill="none">
+    <path d="M359 39H499M359 57H499M359 75H499M374 33V81M405 33V81M436 33V81M467 33V81M498 33V81" stroke="#52829c" stroke-width=".7" opacity=".55" stroke-dasharray="2 3"/>
+    <path d="M356 62L369 62L377 58L386 62L397 61L405 55L411 58M468 63L478 62L486 58L499 59" stroke="#294f66" stroke-width="1.9"/>
+    <path d="M411 58L421 62L428 55L436 30L444 67L450 74L458 60L468 63" stroke="#dd502c" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M436 36V88H457V95" stroke="#dd502c" stroke-width="1.05" stroke-dasharray="3 3"/>
+    <circle cx="436" cy="30" r="4.1" fill="#fffef2" stroke="#dd502c" stroke-width="1.9"/>
+    <circle cx="436" cy="30" r="1.3" fill="#dd502c"/>
+  </g>
+  <!-- Floating axial temperature gauge with a recessed glass channel. -->
+  <g stroke="#173a52" stroke-linejoin="round">
+    <use href="#instrument" x="5" y="4" fill="#6c96ae" stroke-width="1.85"/>
+    <use href="#instrument" x="5" y="4" fill="url(#hatch)" stroke="none"/>
+    <use href="#instrument" fill="#fffef2" stroke-width="2.15"/>
+    <path d="M451 197V110A6 6 0 0 1 463 110V197A17 17 0 1 1 451 197Z" fill="#d5e6eb" stroke-width="1.35"/>
+    <path d="M453.5 202V135A3.5 3.5 0 0 1 460.5 135V202Z" fill="#dd502c" stroke="none"/>
+    <circle cx="457" cy="213" r="13.5" fill="#dd502c" stroke="none"/>
+    <path d="M447 214Q448 206 454 205" fill="none" stroke="#ffe9c9" stroke-linecap="round" stroke-width="2.2"/>
+    <path d="M454 138V190" stroke="#feac82" stroke-width="1"/>
+    <path d="M475 110H488M475 126H488M475 142H488M475 158H488M475 174H488M475 190H488" fill="none" stroke-width="1.55"/>
+    <path d="M475 118H482M475 134H482M475 150H482M475 166H482M475 182H482" fill="none" stroke-width="1"/>
+    <path d="M475 133H490" fill="none" stroke="#dd502c" stroke-width="2.2"/>
+  </g>
+  <path d="M143 72V53H162M293 36H310V53M419 217V241H435M487 241H499V226" fill="none" stroke="#dd502c" stroke-width="1.5"/>
+</svg>

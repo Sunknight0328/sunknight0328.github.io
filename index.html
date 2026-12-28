@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shuyang Lei · Robotics & Computer Vision</title>
+  <meta name="description" content="Shuyang Lei's engineering portfolio. Explore a two-joint arm, image recognition for groceries, and heating fault detection. Selected work in robotics, computer vision and machine learning.">
+  <meta name="theme-color" content="#f9f8f3">
+  <link rel="icon" href="art/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="projects.js" defer></script>
+  <script src="samples.js" defer></script>
+  <script src="examples.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="arm.js" defer></script>
+</head>
+<body id="top">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="north" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M4 13l8 8 8-8"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="rotate" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 0 6M4 3v6h6"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+  <symbol id="drag" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></symbol>
+</defs></svg>
+<a class="skip" href="#work" data-zh="跳到项目">Skip to projects</a>
+<header class="wrap">
+  <a class="brand" href="#top"><img src="art/mark.svg" alt="" width="34" height="34"> <span data-zh="雷书阳">Shuyang Lei</span></a>
+  <nav aria-label="Navigation"><a href="#work" data-zh="项目">Projects</a><a href="#experience" data-zh="经历">Experience</a><a href="#about" data-zh="关于">About</a></nav>
+  <div class="actions"><button id="lang" aria-label="切换到中文"><svg class="ic"><use href="#globe"/></svg><span>中文</span></button>
+    <a class="gh" href="https://github.com/Sunknight0328" target="_blank" rel="noopener">GitHub <svg class="ic"><use href="#north"/></svg></a></div>
+</header>
+<main>
+ <section class="hero wrap" aria-labelledby="name">
+  <div class="intro">
+    <p class="kicker"><span></span><b data-zh="2027 年 10 月可全职入职">Available from October 2027</b></p>
+    <h1 id="name"><span data-zh="雷书阳">Shuyang Lei</span><em>.</em></h1>
+    <h2 data-zh="机器人与计算机视觉">Robotics &amp; computer vision</h2>
+    <p class="bio" data-zh="我在剑桥大学攻读能源技术硕士。我想让价格亲民的机器人，用机身里的一块小小的板子，学会新的动作。">I’m an MPhil student in Energy Technologies at Cambridge. I want affordable robots to learn new movements with just the computing power they carry on board.</p>
+    <div class="hero-actions"><a class="cta" href="#work"><span data-zh="浏览项目">Explore projects</span> <svg class="ic"><use href="#down"/></svg></a>
+    <a class="link" href="#about"><span data-zh="个人简介">About me</span> <svg class="ic"><use href="#north"/></svg></a></div>
+  </div>
+  <figure>
+    <svg id="arm" class="arm" viewBox="0 0 600 462" role="group" tabindex="0" aria-label="Interactive two-link arm. Drag the orange target or use arrow keys. Home resets." xmlns="http://www.w3.org/2000/svg"></svg>
+    <figcaption><span><svg class="ic"><use href="#drag"/></svg><span data-zh="拖动橙色目标，控制机械臂">Drag the orange target to move the arm</span></span><button id="reset" aria-label="Reset arm" title="Reset"><svg class="ic"><use href="#rotate"/></svg></button></figcaption>
+  </figure>
+ </section>
+ <section class="wrap ruled" id="work">
+   <div class="section-head"><h2 data-zh="精选项目">Selected projects</h2><a class="link" href="#index"><span data-zh="全部项目">All projects</span><svg class="ic"><use href="#down"/></svg></a></div>
+   <div class="cards" id="featured"></div>
+   <noscript>Visit the <a href="https://github.com/Sunknight0328">GitHub portfolio</a> for projects and source code.</noscript>
+ </section>
+ <section class="wrap ruled" id="index">
+   <div class="section-head"><h2 data-zh="项目索引">Project index</h2><div id="filters" role="group" aria-label="Filter projects"></div></div>
+   <div id="list"></div>
+ </section>
+ <section class="wrap ruled split" id="experience">
+   <h2 data-zh="实践经历">Experience</h2>
+   <div class="entries">
+     <article><p class="period" data-zh="2025 年 6 月 — 8 月">Jun – Aug 2025</p>
+      <h3 data-zh="计算机视觉实习">Computer vision internship</h3>
+      <p data-zh="整理和标注电路板图像，将模型误识别的元器件与人工标签逐项比对，帮助团队找出不一致的标注。">I prepared and annotated PCB images, then compared misclassified components with their labels to help the team identify inconsistent annotations.</p>
+      <button class="link" data-open="pcb"><span data-zh="查看合成标注示例">See the synthetic label review</span> <svg class="ic"><use href="#north"/></svg></button></article>
+     <article><p class="period" data-zh="2024 年 6 月 — 8 月">Jun – Aug 2024</p>
+      <h3 data-zh="农业无人机工程实习">Agricultural UAV internship</h3>
+      <p data-zh="我参与了 Pixhawk 飞控集成、参数调试和整机飞行测试。另外，我还用 OpenCV 做了离线作物图像分析。">I integrated a Pixhawk flight controller, configured the aircraft and completed flight tests. In a separate offline experiment, I used OpenCV to assess crop imagery.</p>
+      <button class="link" data-open="crop"><span data-zh="查看合成分割示例">See the synthetic segmentation example</span> <svg class="ic"><use href="#north"/></svg></button></article>
+   </div>
+ </section>
+ <section class="wrap ruled split" id="about">
+   <h2 data-zh="关于我">About me</h2>
+   <div class="entries">
+    <p class="statement" data-zh="一台机器能从有限的传感器里看出什么？又能用多少计算量做出下一个决定？我用仿真、实验和硬件原型探索这两个问题。">What can a machine infer from a handful of sensors? How much computation does it need to choose its next action? I explore both questions through simulations, experiments and hardware prototypes.</p>
+    <article><p class="period" data-zh="2026 年 10 月 — 预计 2027 年 10 月">Oct 2026 – Oct 2027 · expected</p><h3 data-zh="剑桥大学">University of Cambridge</h3><p data-zh="能源技术硕士在读，选修计算机视觉和实用优化。">MPhil in Energy Technologies, with modules in computer vision and practical optimisation.</p></article>
+    <article><p class="period" data-zh="2022 年 9 月 — 2026 年 6 月">Sep 2022 – Jun 2026</p><h3 data-zh="诺丁汉大学">University of Nottingham</h3><p data-zh="电子与电气工程学士，一等荣誉学位。">BEng (Hons) in Electrical and Electronic Engineering, First Class Honours.</p></article>
+    <a class="cta" href="https://github.com/Sunknight0328" target="_blank" rel="noopener"><span data-zh="访问我的 GitHub">Visit my GitHub</span><svg class="ic"><use href="#north"/></svg></a>
+   </div>
+ </section>
+</main>
+<footer class="wrap"><span>© Shuyang Lei</span><a class="link" href="#top"><span data-zh="回到顶部">Back to top</span> <svg class="ic"><use href="#down"/></svg></a></footer>
+<dialog id="case" aria-labelledby="case-title">
+ <div class="case-inner"><div class="case-bar"><p class="kind" id="case-kind"></p><button id="close" aria-label="Close"><svg class="ic"><use href="#cross"/></svg></button></div><div id="detail"></div></div>
+</dialog>
+</body>
+</html>

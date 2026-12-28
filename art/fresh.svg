@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">FreshGuard grocery scan</title>
+  <desc id="desc">An isometric milk carton, a curled receipt, a green apple and a carrot marked with fine viewfinder guides.</desc>
+  <defs>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="7.5" cy="7.5" r=".8" fill="#194a3c" opacity=".13"/>
+    </pattern>
+    <pattern id="shade" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0V5" fill="none" stroke="#153e33" stroke-width="1.05"/>
+    </pattern>
+    <pattern id="fine" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <path d="M0 0V4" fill="none" stroke="#153e33" stroke-width=".9"/>
+    </pattern>
+    <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M1 1h.1M3 3h.1" stroke="#153e33" stroke-linecap="round" stroke-width=".9"/>
+    </pattern>
+    <g id="cross" fill="none" stroke="currentColor" stroke-width="1.15">
+      <path d="M-7 0H7M0-7V7"/>
+    </g>
+    <g id="corner" fill="none" stroke="#dd502c" stroke-width="1.9">
+      <path d="M0 15V0H15"/>
+    </g>
+    <path id="slip" d="M-7 0H104C118 0 121 9 121 24L119 153L113 148L107 153L101 148L95 153L89 148L83 153L77 148L71 153L65 148L59 153L53 148L47 153L41 148L35 153L29 148L23 153L17 148L11 153L5 148L7 24Q9 3-7 0Z"/>
+    <path id="fruit" d="M333 182C316 173 299 169 283 179C263 191 263 215 270 236C278 263 292 282 308 282C317 282 323 276 331 277C344 278 348 286 360 280C380 270 396 237 396 213C396 180 372 166 350 175C343 177 339 180 333 182Z"/>
+    <path id="root" d="M216 308C237 295 319 261 353 246C369 239 388 232 398 239C409 246 415 263 406 273C401 280 389 282 377 284L323 294C286 301 235 311 217 312Q208 312 216 308Z"/>
+  </defs>
+  <path fill="#e0e9e1" d="M0 0H600V360H0Z"/>
+  <path fill="url(#dots)" d="M0 0H600V360H0Z"/>
+  <g stroke="#376352" stroke-width=".8" fill="none" opacity=".45">
+    <path d="M93 216L346 326M126 284L468 136M404 313L504 270M91 238L183 198" stroke-dasharray="3 5"/>
+    <path d="M124 119V227M118 119H130M118 227H130M120 149H128M120 167H128M120 185H128M120 203H128"/>
+    <path d="M129 119H148M129 227H148" stroke-dasharray="2 3"/>
+  </g>
+  <g color="#386857">
+    <use href="#cross" x="107" y="83"/>
+    <use href="#cross" x="473" y="103"/>
+    <use href="#cross" x="166" y="298"/>
+    <use href="#cross" x="468" y="287"/>
+  </g>
+  <!-- Cast shadows follow the tabletop axes. -->
+  <path fill="#bfd3c3" d="M150 237L242 277L321 285L430 238L479 207L379 187L245 190Z"/>
+  <path fill="url(#shade)" opacity=".46" d="M150 237L242 277L304 280L420 230L300 201Z"/>
+  <path fill="#aac4b2" d="M223 313L273 314L415 284L462 264L430 251L357 271Z"/>
+  <path fill="url(#shade)" opacity=".45" d="M218 312L260 313L417 280L446 268L381 270Z"/>
+  <!-- Paper roll and line items, in the receipt's local coordinate system. -->
+  <g transform="matrix(.94 -.159 .125 1 315 74)" stroke="#173e34" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M-7 0Q-23 0-23 27H85L104 0Z" fill="#75a28b"/>
+    <path d="M-7 0Q-23 0-23 27H85L104 0Z" fill="url(#shade)"/>
+    <use href="#slip" fill="#fffdf2"/>
+    <path d="M-6 0Q9 2 7 25L5 148L11 152L14 24Q14 8 5 0Z" fill="#b5ceba" stroke="none"/>
+    <path d="M-7 0Q9 3 7 24L5 148M84 0H104Q118 0 120 16" fill="none" stroke-width="1.35"/>
+    <g fill="none" stroke-linecap="butt">
+      <path d="M25 20H62" stroke-width="4"/>
+      <path d="M83 20H106" stroke-width="2"/>
+      <path d="M24 30H107M24 85H107" stroke-dasharray="2.8 2" stroke-width="1"/>
+      <path d="M25 41H59M25 51H69M25 61H50M25 71H63M88 41H105M91 51H105M85 61H105M91 71H105" stroke-width="2"/>
+      <path d="M24 95H54M79 95H106" stroke-width="3.4"/>
+      <path d="M25 108H107" stroke-width=".8"/>
+      <path d="M37 114V132M42 114V132M50 114V132M55 114V132M60 114V132M72 114V132M85 114V132M92 114V132" stroke-width="2.4"/>
+      <path d="M34 114V132M46 114V132M53 114V132M65 114V132M68 114V132M77 114V132M80 114V132M88 114V132M96 114V132" stroke-width="1"/>
+      <path d="M87 56Q100 52 109 58Q117 66 99 67Q81 67 82 61Q83 57 93 56" stroke="#dd502c" stroke-width="1.35"/>
+    </g>
+  </g>
+  <!-- Carton. The folds share the same pair of projected axes. -->
+  <g stroke="#143f35" stroke-width="1.85" stroke-linejoin="round">
+    <path fill="#a5c8ae" d="M242 140L314 108V245L242 277Z"/>
+    <path fill="url(#shade)" opacity=".38" stroke="none" d="M242 140L314 108V245L242 277Z"/>
+    <path fill="#fffdf0" d="M150 100L242 140V277L150 237Z"/>
+    <path fill="#f9f7e8" d="M186 29L278 69V82L186 42Z"/>
+    <path fill="#c5dac2" d="M242 140L278 81L314 108Z"/>
+    <path fill="#51866d" d="M242 140L278 110L314 108Z"/>
+    <path fill="url(#fine)" stroke="none" d="M242 140L278 110L314 108Z"/>
+    <path fill="none" d="M278 81V110M188 35L276 73" stroke-width=".95"/>
+    <path fill="#22584b" d="M150 100L186 41L278 81L242 140Z"/>
+    <path fill="url(#shade)" stroke="none" d="M150 100L186 41L278 81L242 140Z"/>
+    <path stroke="#d7e6cd" stroke-width="1" fill="none" d="M154 97L241 135M188 45L273 82"/>
+    <path fill="#163e33" stroke="none" d="M242 245L314 213V245L242 277Z"/>
+    <path fill="#d9e6d3" stroke-width="1.15" d="M255 152L300 132V202L255 222Z"/>
+    <g stroke-width="1.2" fill="none">
+      <path d="M262 159L294 145M262 164L294 150M262 169L294 155M262 175L294 161M262 180L294 166M262 185L286 174"/>
+      <path d="M262 193L294 179M262 199L283 190M262 204L291 191" stroke-width="2.2"/>
+    </g>
+    <path d="M150 100L242 140L242 147L150 107Z" fill="#c7d9bd" stroke-width="1"/>
+    <path d="M150 204Q178 203 199 222T242 238V277L150 237Z" fill="#81ad8e" stroke-width="1.3"/>
+    <path d="M150 216Q165 208 190 231T242 244V277L150 237Z" fill="#265c48" stroke-width="1.2"/>
+    <path d="M150 227L242 267M150 231L242 271" fill="none" stroke="#d8e8d1" stroke-width="1.1"/>
+    <path d="M156 204Q171 205 186 216M212 227Q228 237 238 234" fill="none" stroke-width=".9"/>
+    <g transform="matrix(1 .435 0 1 150 100)">
+      <path fill="#17634e" d="M45 24C39 41 24 57 24 71C24 85 34 96 46 96C59 96 68 86 68 73C68 56 51 38 45 24Z"/>
+      <path fill="url(#screen)" stroke="none" d="M45 24C39 41 24 57 24 71C24 85 34 96 46 96C59 96 68 86 68 73C68 56 51 38 45 24Z"/>
+      <path d="M45 40Q25 65 33 77Q29 65 45 40Z" fill="#fffdf0" stroke="#fffdf0" stroke-linecap="round" stroke-width="1.2"/>
+      <path d="M38 86Q53 95 61 77" fill="none" stroke="#a9cfa6" stroke-width="1.2"/>
+      <path d="M9 15H28M9 19H22M75 94H83M75 98H83" fill="none" stroke-width="1.1"/>
+    </g>
+    <g transform="rotate(23 212 85)">
+      <ellipse cx="213" cy="91" rx="19" ry="13" fill="#112f29" stroke="none"/>
+      <path d="M194 82V89C194 105 230 105 230 89V82Z" fill="#b6d1b9" stroke-width="1.5"/>
+      <path d="M197 87V94M201 90V97M206 92V99M212 93V100M218 92V99M223 90V97M227 87V94" stroke-width=".9"/>
+      <ellipse cx="212" cy="82" rx="18" ry="11.5" fill="#fffdef"/>
+      <ellipse cx="212" cy="82" rx="13.5" ry="7.5" fill="none" stroke-width=".85"/>
+    </g>
+  </g>
+  <!-- Apple, leaf venation and printed contour shadows. -->
+  <g stroke="#153f33" stroke-width="1.8" stroke-linejoin="round">
+    <use href="#fruit" fill="#b2cd70"/>
+    <path d="M285 246C309 271 373 253 379 201Q381 179 360 173C388 171 401 198 393 230Q381 275 358 281C345 285 341 272 324 278Q300 293 285 246Z" fill="#619c64" stroke="none"/>
+    <path d="M348 174Q386 175 377 216Q369 248 345 256Q381 245 388 211Q395 181 364 173Z" fill="url(#shade)" stroke="none" opacity=".62"/>
+    <path d="M267 221Q280 266 333 254Q373 249 394 225C392 239 375 284 353 282L329 277Q299 294 282 262Z" fill="url(#screen)" stroke="none" opacity=".72"/>
+    <use href="#fruit" fill="none"/>
+    <path d="M288 192Q303 178 314 185Q295 186 287 201Q284 201 288 192Z" fill="#f6f2ce" stroke="none"/>
+    <ellipse cx="283" cy="210" rx="2.5" ry="4.5" fill="#f6f2ce" stroke="none"/>
+    <path d="M316 185Q331 196 349 182M359 181Q374 180 380 195" fill="none" stroke-width="1.2"/>
+    <path d="M331 190Q325 169 338 146L344 148Q329 168 335 188Z" fill="#795539"/>
+    <path d="M331 166Q307 171 293 137Q324 134 331 166Z" fill="#307051"/>
+    <path d="M294 137Q316 151 331 166Q309 172 294 137Z" fill="#719958" stroke-width="1.1"/>
+    <path d="M330 165L298 140M314 153L311 143M320 157L307 155" fill="none" stroke-width="1"/>
+    <path d="M339 154Q351 129 377 132Q363 160 339 154Z" fill="#8db862"/>
+    <path d="M340 154Q354 143 374 134M360 140L357 135M357 144L366 143" stroke-width="1" fill="none"/>
+  </g>
+  <!-- Carrot leaves and tapered body. -->
+  <g stroke="#173e34" stroke-width="1.65" stroke-linejoin="round">
+    <path d="M403 251Q423 232 431 216Q438 193 450 188Q454 198 448 208L460 205Q460 219 447 225L452 230Q425 235 408 256Z" fill="#4f8c54"/>
+    <path d="M401 254Q433 239 448 221Q458 213 463 219L472 209L476 215L497 211Q492 223 475 227L480 231Q466 239 455 234Q451 245 439 242L406 260Z" fill="#91b461"/>
+    <path d="M404 259Q437 249 455 251Q467 245 473 251L488 252L483 258L495 263Q487 270 469 265L466 270Q450 269 445 262Q424 258 405 265Z" fill="#327151"/>
+    <path d="M407 252L439 221L448 202M414 254L459 230L482 219M412 260Q452 251 473 259" fill="none" stroke-width="1.1"/>
+    <use href="#root" fill="#e85b31"/>
+    <path d="M215 310Q251 301 305 291T382 271Q406 264 400 241Q418 263 405 274L377 284L217 312Z" fill="#bf4428" stroke="none"/>
+    <path d="M232 308Q338 289 382 272Q399 263 401 244Q419 272 392 280L225 312Z" fill="url(#shade)" stroke="none" opacity=".63"/>
+    <use href="#root" fill="none"/>
+    <path d="M271 288Q322 267 363 251T389 244Q367 248 271 288Z" fill="#f6b37a" stroke="none"/>
+    <path d="M395 244Q403 252 401 263M384 239Q389 241 391 247M362 244Q371 248 372 259M339 253Q344 255 347 262M314 264Q321 267 322 275M293 273L298 278M262 288L265 292M380 283Q385 278 384 272M351 289Q355 285 354 280M319 294L322 290M277 302L279 298" fill="none" stroke-linecap="round" stroke-width="1.15"/>
+  </g>
+  <!-- Sparse detection and registration marks. -->
+  <g fill="none">
+    <use href="#corner" transform="translate(140 71)"/>
+    <use href="#corner" transform="translate(140 247) scale(1 -1)"/>
+    <use href="#corner" transform="translate(257 142)"/>
+    <use href="#corner" transform="translate(405 142) scale(-1 1)"/>
+    <use href="#corner" transform="translate(257 286) scale(1 -1)"/>
+    <use href="#corner" transform="translate(405 286) scale(-1 -1)"/>
+    <path d="M311 282H350M333 141V134M252 211H262M400 211H410" stroke="#dd502c" stroke-width="1"/>
+    <path d="M385 36H444V55M451 124H457V150H447" stroke="#214b3e" stroke-width="1" stroke-dasharray="3 3"/>
+    <use href="#cross" x="444" y="36" color="#dd502c"/>
+  </g>
+</svg>

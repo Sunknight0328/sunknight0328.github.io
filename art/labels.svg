@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" font-family="sans-serif" font-size="11"><title>Component box review against a synthetic reference</title>
+<rect width="320" height="180" fill="#102E3D"/>
+<path d="M0 53H25L42 70H68V0M0 89H70V145H154V180M90 70H142V58H180V0M92 115H128V132H237V99H320M193 60H262V82"
+ stroke="#4F736F" fill="none" stroke-width="4"/>
+<g fill="#D4B582"><rect x="35" y="60" width="80" height="47"/>
+<rect x="157" y="48" width="47" height="19"/><rect x="251" y="79" width="19" height="42"/></g>
+<g fill="#163C49"><rect x="40" y="62" width="70" height="43"/>
+<rect x="165" y="47" width="31" height="21"/><rect x="251" y="88" width="19" height="24"/></g><rect x="44" y="50" width="63" height="66" fill="none" stroke="#76E6C1" stroke-width="2"/><rect x="154" y="46" width="51" height="23" fill="none" stroke="#FFE178" stroke-width="2"/><rect x="48" y="54" width="62" height="65" fill="none" stroke="#F19ECA" stroke-width="2"/><rect x="249" y="77" width="23" height="46" fill="none" stroke="#FF986A" stroke-width="2" stroke-dasharray="4 2"/><text x="43" y="40" fill="#76E6C1">Agree</text>
+<text x="47" y="139" fill="#F19ECA">Duplicate</text>
+<text x="144" y="35" fill="#FFE178">Class conflict</text>
+<text x="239" y="140" fill="#FF986A">Missing</text>
+</svg>
