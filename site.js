@@ -25,7 +25,7 @@ const render=()=>{
  id('filters').setAttribute('aria-label',cn?'筛选项目':'Filter projects');
  id('featured').innerHTML=PROJECTS.slice(0,3).map(p=>`
  <button class="card" data-open="${p.id}"><span class="cover"><img src="art/${p.img}.svg" width="600" height="360" alt=""></span>
- <span class="tag">${p.tags}</span><span class="title">${l(p.title)}${icon}</span><span class="desc">${l(p.intro)}</span></button>`).join('');
+ <span class="tag">${p.tags}</span><span class="title">${l(p.title)}${icon}</span><span class="card-result">${p.metric}</span><span class="desc">${l(p.intro)}</span></button>`).join('');
  renderList();
 };
 const dlg=id('case');
@@ -34,10 +34,13 @@ function route(){
  if(!p){if(dlg.open)dlg.close();return}
  id('case-kind').textContent=p.tags;
  id('detail').innerHTML=`<h2 id="case-title">${l(p.title)}</h2>
- ${p.body.map(s=>`<p class="case-body">${l(s)}</p>`).join('')}
+ <p class="case-body">${l(p.body[0])}</p>
+ <section id="results"></section>
+ ${p.body.slice(1).map(s=>`<p class="case-body">${l(s)}</p>`).join('')}
  <p class="case-note"><strong>${cn?'公开版本':'Public version'}</strong> · ${l(p.note)}</p>
  <div id="example"></div>
  <a class="cta" href="${href(p)}" target="_blank" rel="noopener">${cn?'在 GitHub 打开':'View on GitHub'} ${icon}</a>`;
+ showResults(p,cn);
  showExample(p.id,cn);
  if(!dlg.open)dlg.showModal();
  dlg.scrollTop=0;

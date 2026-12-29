@@ -3,32 +3,26 @@ const PROJECTS = [
   {
     id:'arm', group:'robot', repo:'motorbrain', img:'motor', tags:'MuJoCo · NumPy',
     title:['MotorBrain','MotorBrain 机械臂'],
-    intro:['When can a two-joint arm skip a calculation and still choose the same next move?','双关节机械臂能否少做一些计算，却依然选出相同的下一个动作？'],
-    body:[
-      ['In the original project, I compared scoring every candidate with scoring only when a decision might change. The conservative version kept the exclusion checks and selected the same commands across 24,320 simulated trials in four settings.','原项目把逐次完整评分与按需评分进行比较。保守策略保留禁区检查，在四种条件下的 24,320 次仿真中，选出的动作始终与完整评分一致。'],
-      ['In 10,240 main trials, 85.08% of rounds avoided a full rescore. Controller CPU time fell by 6.36% against a streamlined baseline that used the same storage layout.','在 10,240 次主任务中，85.08% 的回合无需完整评分。与存储结构相同的精简基线相比，控制器 CPU 耗时降低了 6.36%。']
-    ],
-    note:['A new, AI-assisted demonstration uses a cost lower bound. It matches all 2,048 synthetic decisions and winning costs. A separate MuJoCo run reduced tip error from 557.3 to 23.9 mm in eight decisions. The draggable arm on this page illustrates inverse kinematics only.','新编的 AI 辅助演示通过代价下界筛选动作，2,048 次合成决策的动作和对应得分全部一致。另一段 MuJoCo 演示用 8 次决策把末端误差从 557.3 毫米降至 23.9 毫米。首页可拖动的机械臂仅演示逆运动学。']
+    metric:"41 → 93 / 96",
+    intro:["Successful reaches in a MuJoCo comparison after reducing step size near the goal.","MuJoCo 对照实验中，接近目标时缩小步幅，成功到达的场景数增加了 52 个。"],
+    body:[["In this independent MuJoCo experiment, the arm often stopped just outside the target. Within 100 mm, dividing each candidate velocity by four turned 52 timeouts into successful reaches and preserved all 41 original successes.","在这组独立的 MuJoCo 仿真中，机械臂经常停在目标范围之外。进入最后 100 毫米后，把候选速度缩小到四分之一，原本超时的 52 个场景成功到达，之前成功的 41 个全部保留。"],["The trade-off shows up in the 41 shared successes. The median increase was two planning rounds. Three wide-obstacle cases still timed out before refinement could start.","在两种方法都成功的 41 个场景里，规划轮数的配对增量中位数为 2。另有 3 个大禁区场景在进入细调范围之前就超时了。"],["My original MotorBrain project tested a different change. Conditional scoring matched full scoring in 24,320 trials. Across 10,240 main trials, 85.08% of rounds skipped full scoring and controller CPU time fell 6.36% against a streamlined baseline with identical storage.","我的 MotorBrain 原项目考察的是按需评分。24,320 次仿真中，动作与完整评分一致。10,240 次主任务中，85.08% 的回合跳过完整评分，相比存储方式相同的精简基线，控制器 CPU 耗时减少了 6.36%。"]],
+    note:["The AI-assisted public comparison uses 24 targets, four layouts and one initial pose. It checks sampled tip positions only. The replay and command grids below are separate examples.","AI 辅助的公开对照包含 24 个目标、4 种布局和一个起始姿态，只检查离散时刻的末端位置。下方的轨迹回放和指令网格是另外两个示例。"]
   },
   {
     id:'food', group:'vision', repo:'FreshGuard_v22', img:'fresh', tags:'TypeScript · React · Supabase',
     title:['FreshGuard','FreshGuard 食材管家'],
-    intro:['Turning receipts and grocery photos into an inventory people can check and correct.','将购物小票和多件食材照片转换成可核对、可修正的库存记录。'],
-    body:[
-      ['I compared OCR with YOLO, YOLO alone, a convolutional network and a multimodal model. I selected the multimodal approach for recognition and integrated recipe suggestions based on the available ingredients.','我比较了 OCR 配合 YOLO、单独使用 YOLO、卷积神经网络和多模态模型，最终采用多模态识别，并按现有食材提供菜谱建议。'],
-      ['The app lets people review items, adjust storage suggestions and decide whether two similar entries belong to the same batch. I built the interface with React and TypeScript, stored records in Supabase and used Capacitor for Android.','用户可以逐项确认、更改储存方式，也能决定将相似记录合并还是单独保留。我用 React 与 TypeScript 开发界面，用 Supabase 保存记录，通过 Capacitor 部署到 Android。']
-    ],
-    note:['The public app relies on external services. The Receipt Pantry project below offers a separate offline text review flow.','公开应用依赖外部服务。下方的 Receipt Pantry 项目提供了可单独运行的离线文本核对流程。']
+    metric:"65 → 0",
+    intro:["Category errors on 703 unambiguous English and Chinese dictionary terms.","逐一检查 703 个分类明确的中英文词条，修复关键词误匹配。"],
+    body:[["I built an Android inventory app that lets people review receipt items before saving them. A bug in its fallback rules classified “egg” as a vegetable because it matched “eggplant”. The fix checks word boundaries and gives complete phrases priority.","我开发了一个可以在入库前核对小票的 Android 应用。原来的分类规则会把 egg 匹配到 eggplant，误归为蔬菜。修复后，英文按单词边界匹配，完整短语优先。"],["I compared OCR with YOLO, YOLO alone, a CNN and a multimodal model. I chose multimodal recognition and built the review and batch-management flow with React, TypeScript, Supabase and Capacitor.","我比较了 OCR 配合 YOLO、单独使用 YOLO、卷积神经网络和多模态模型。选定多模态识别后，用 React、TypeScript、Supabase 和 Capacitor 实现商品核对和库存批次管理。"]],
+    note:["In the AI-assisted regression suite, errors on 703 unambiguous dictionary terms fell from 65 to zero. This tests rule consistency only. Photo recognition was not evaluated. The receipt exercise uses invented prices.","这次 AI 辅助的回归测试覆盖 703 个分类明确的中英文词条，错分从 65 个降至 0 个。这里只验证文字规则与词典的一致性，未评估真实照片识别准确率。下方小票使用虚构价格。"]
   },
   {
     id:'heat', group:'ml', repo:'heating-fault-lab', img:'heat', tags:'Anomaly detection · Python',
     title:['Heating fault detection','供暖故障检测'],
-    intro:['Can room temperatures alone reveal a valve that is stuck open?','只看房间温度，能发现热水阀卡在开启位置吗？'],
-    body:[
-      ['In a public-data pilot I compared physical residuals, Isolation Forest, regression and masked self-supervision over 159 evaluable fault injections. I counted both events detected and alarms starting during reference periods.','我在公开数据的 159 起可评估故障注入上，对比了物理残差、孤立森林、回归和掩码自监督方法，同时统计事件命中数和参考时段内的新增告警。'],
-      ['All four room-only methods missed the 12 stuck-open hot-water valve events. A coil model using equipment signals caught five of the twelve, with 6.25 new alarms per 100 reference hours.','仅使用室温的四种方法都漏掉了 12 起热水阀常开故障。加入设备信号的盘管模型识别出其中 5 起，代价是每 100 个参考小时出现 6.25 次新告警。']
-    ],
-    note:['The independent, AI-assisted demo simulates six events. It illustrates chronological calibration and alarm onset counting. The pilot results above came from a separate study.','独立的 AI 辅助示例模拟了 6 次故障，演示按时间划分校准集与统计告警起点的方法。上面的试验结果来自原研究。']
+    metric:"1,096 → 16",
+    intro:["Alarms outside simulated fault windows after correcting a fixed sensor offset.","修正固定传感器偏移后，合成实验中故障时段外的新增告警减少了 1,080 次。"],
+    body:[["A sensor reading 0.6 °C high can leave event detection almost unchanged while flooding the operator with alarms. In 100 synthetic runs, subtracting the mean error of a known fault-free first day cut reference alarms from 1,096 to 16.","传感器读数偏高 0.6°C 时，故障检出数几乎不变，告警却会猛增。100 组模拟中，利用已知无故障的第一天估算偏差并扣除，故障时段外的新增告警从 1,096 次降到 16 次。"],["In my original public-data pilot, I compared four room-only methods over 159 evaluable injections. All missed the 12 stuck-open hot-water valve events. A coil model found five of the twelve with 6.25 new alarms per 100 reference hours.","在原先的公开数据实验中，我在 159 次可评估的故障注入上比较了四种只用房间信号的方法。它们均漏掉全部 12 次热水阀常开故障。引入设备信号的盘管模型检出 5 次，每 100 个参考小时产生 6.25 次新告警。"]],
+    note:["The AI-assisted offset study repeats six fault windows across 100 seeds and pools 30,125 reference hours. The threshold example below uses one independent run with a longer test window.","AI 辅助的偏移实验在 100 个种子下重复同样的 6 个故障窗口，共 30,125 个参考小时。下方的阈值示例使用一次单独运行，测试窗口更长。"]
   },
   {
     id:'car',group:'robot',repo:'embedded-vision-lab',anchor:'1-is-the-ball-aligned-with-the-goal',tags:'OpenCV · C++ · Raspberry Pi',
@@ -40,23 +34,23 @@ const PROJECTS = [
   {
     id:'edit',group:'vision',repo:'edit-strength',tags:'NumPy · Bootstrap · CLIP',
     title:['Edit Strength','图像编辑力度选择'],
-    intro:['Evaluating selective edits against a matched random baseline.','用匹配编辑数量的随机基线检验力度选择策略。'],
-    body:[['The evaluation uses 750 measurements from 75 images. At the same number of weak edits in each category, a risk-based policy lowered the semantic violation rate from 3.60% to 0.67%.','评估基于 75 张图像的 750 条测量。在各类别弱编辑数量相同的条件下，风险筛选策略把语义偏差率从 3.60% 降至 0.67%。'],['The background error rose slightly. The interval for that change included zero, and the strategy missed its joint target.','背景误差略有增加，差值的置信区间包含零，策略未达到预设的联合目标。']],
-    note:['Replay the statistics with anonymous scores and 5,000 paired bootstrap samples. Images and pretrained models are excluded.','可用匿名分数和 5,000 次配对自助重采样复算统计量。公开版本不含原始图片和预训练模型。']
+    intro:["One semantic violation in 150 outcomes, compared with 5.4 expected from matched random selection.","在 150 个图像与种子组合中，风险策略出现 1 次语义偏差，匹配的随机策略平均为 5.4 次。"],
+    body:[["Which 12 of 75 images should get a weaker edit? Holding each category’s budget fixed, a risk rule reduced CLIP-based semantic violations from 3.60% to 0.67%. An exact count shows how often a random selection would do as well.","75 张图中，哪 12 张适合减弱编辑？固定每类的弱编辑数量后，风险策略将按 CLIP 定义的语义偏差率从 3.60% 降到 0.67%。下图统计了随机选择能取得同等或更好结果的比例。"],["Dynamic programming counts 32,280,373,125 possible assignments from the existing scores. Only 2.10% had at most one violation. Mean background error rose slightly, so the original joint target was missed.","用动态规划基于现有评分统计了 32,280,373,125 种分配方案。只有 2.10% 的方案最多出现一次偏差。但背景平均误差略有上升，未达到原来的联合目标。"]],
+    note:["The follow-up reuses 750 anonymous scores from 75 images, two seeds and five strengths. The chart below shows the original 5,000 paired bootstrap samples’ interval estimates.","后续分析复用 75 张图、2 个随机种子和 5 个编辑力度的 750 条匿名测量。下图是原实验 5,000 次配对重采样的区间估计。"]
   },
   {
     id:'shift',group:'vision',repo:'vision-shortcuts',tags:'Python · NumPy · Machine learning',
     title:['Vision Shortcuts','视觉模型的背景偏差'],
-    intro:['Changing only the background of a shape classifier’s input.','保持物体和噪声不变，单独替换背景颜色。'],
-    body:[['On synthetic shapes, a classifier trained with a strong color correlation scored 100% on matched backgrounds and 0% after a color rotation. Training with every background yielded 84.3% in both settings across five seeds.','在合成形状数据中，训练背景与类别强关联时，匹配背景的准确率为 100%，轮换颜色后降至 0%。用全部背景训练后，五个随机种子下两种评估的平均准确率均为 84.3%。']],
-    note:['The paired policy sees three times as many images. The experiment cannot isolate pairing from extra exposure.','配对训练使用了三倍的图像数量，单凭这次实验还无法分离配对与样本量增加的影响。']
+    intro:["With equal training budgets, the share of objects whose label changed with the background fell from 7.92% to 0.83%.","在相同训练预算下，熟悉配色中换背景后预测改变的物体占比从 7.92% 降至 0.83%。"],
+    body:[["Average accuracy on familiar colours barely changed, from 84.14% to 84.06%. But when the same shape appeared on three backgrounds, training with every colour per object made its predictions much more consistent.","熟悉配色上的平均准确率从 84.14% 到 84.06%，几乎不变。但将同一形状放到三种背景上时，训练阶段让每个物体都见过三种颜色，能明显减少预测变化。"],["The comparison holds the training objects, sample count, noise and class-by-colour totals fixed. On unfamiliar checkerboard backgrounds the advantage disappeared. The share correct on all three variants went from 66.92% to 66.58%.","对照固定了训练物体、样本量、噪声和每种类别与颜色的组合数量。换成未见棋盘纹理后，三种背景都预测正确的物体占比从 66.92% 到 66.58%，优势消失。"]],
+    note:["An AI-assisted synthetic experiment with five paired seeds and 240 test objects per seed. The chart below shows the original unequal-budget comparison.","本实验为 AI 辅助的合成对照，用五个配对种子，每个种子评估 240 个测试物体。下图展示最初训练数量不同的实验。"]
   },
   {
     id:'arena',group:'ml',repo:'arena-lab',tags:'C# · NumPy · Imitation learning',
     title:['Arena Lab','Arena Lab 模仿学习'],
-    intro:['Refining a cloned policy in a simulated environment.','在仿真环境中改进行为克隆策略。'],
-    body:[['A C# simulator generates demonstrations. A small NumPy network learns the policy, then a search over its last layer evaluates perturbations. In one run, wins rose from 365 to 422 on a matched schedule of 600 games against scripted opponents.','C# 仿真器生成示范轨迹，NumPy 神经网络学习策略，再通过搜索改进输出层参数。在一次训练中，使用相同的 600 场脚本对手赛程，胜场由 365 增加到 422。']],
-    note:['The opponents belong to the same rule families as the teachers. Further tests would need new opponent strategies and training seeds.','测试对手与示范策略使用相同规则家族，仍需用新策略和独立训练种子评估泛化。']
+    intro:["Mean win rate rose from 57.73% to 70.27% over five paired runs against fixed scripted opponents.","面对固定脚本对手，五次配对训练的平均胜率从 57.73% 提升到 70.27%。"],
+    body:[["A C# simulator generates demonstrations for a NumPy policy. After behaviour cloning, searching only the final layer improved wins in all five runs on the same 600-game schedule.","C# 仿真器生成示范轨迹，NumPy 策略学习模仿。行为克隆后只搜索输出层参数，在同一份 600 场测试赛程上，五次训练的胜场都有增加。"],["The paired gain was 12.53 percentage points before rounding. Against an opponent that switched tactics every 20 seconds, four runs improved and one dropped from 171 to 167 wins out of 200.","按未四舍五入的数据计算，平均提升 12.53 个百分点。面对每 20 秒切换策略的对手，四组有提升，另一组从 200 场中的 171 胜降至 167 胜。"]],
+    note:["The follow-up repeats the same test scenarios while changing training seeds. The switching opponent combines existing scripts. These are simulated matches.","复测改变训练种子并复用相同的测试场景。切换策略的对手由现有脚本组合而成。所有比赛均为仿真。"]
   },
   {
     id:'pcb',group:'vision',repo:'embedded-vision-lab',anchor:'2-which-annotations-need-review',tags:'Computer vision · Data quality',

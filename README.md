@@ -12,6 +12,10 @@ The project descriptions distinguish the original work from new, AI-assisted pub
 
 ## Interactive examples
 
+Six projects include interactive comparisons and direct links to the evidence for each claim. Select a different obstacle layout, inspect a bilingual classification error, explore a later sensor offset or change the background texture. The allocation histogram shows the fraction of matched selections at or below a chosen violation count. The arena panel compares opponent styles.
+
+Run `python evidence.py` with `motorbrain`, `heating-fault-lab`, `vision-shortcuts`, `edit-strength` and `arena-lab` checked out beside this folder to rebuild the static summaries from public CSV and JSON results. [FreshGuard](https://github.com/Sunknight0328/FreshGuard_v22/blob/master/tests/category-check.mjs) supplies the hand-picked text examples. The browser does not contact a recognition service or run the simulations.
+
 - [MotorBrain](https://github.com/Sunknight0328/motorbrain) shows four specific decisions from seed 123. Both grids use the same 25 candidate commands. The highlighted cells show where the controller computes a path score.
 - [Heating Fault Lab](https://github.com/Sunknight0328/heating-fault-lab) shows six synthetic events at three calibration percentiles. Both sensors use the same time splits and persistence rule.
 - The FreshGuard panel is an in-browser receipt reconciliation exercise with invented prices.
